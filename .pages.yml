@@ -1,0 +1,88 @@
+media:
+  input: images
+  output: /images
+
+content:
+  - name: sivusto
+    label: Sivuston tekstit ja asetukset
+    type: file
+    path: sisalto.json
+    fields:
+      - name: site_title
+        label: Sivuston nimi (yläpalkki ja selaimen otsikko)
+        type: string
+      - name: site_subtitle
+        label: Alaotsikko yläpalkissa
+        type: string
+      - name: hero_badge
+        label: Pieni korostusteksti (yläosa)
+        type: string
+      - name: hero_heading
+        label: Pääotsikko
+        type: string
+      - name: hero_subheading
+        label: Ingressi (lihavoitu johdantolause)
+        type: text
+      - name: hero_text
+        label: Päätekstikappale
+        type: text
+      - name: service_area_title
+        label: Toimialuelaatikon otsikko
+        type: string
+      - name: service_area_text
+        label: Toimialuelaatikon teksti
+        type: text
+      - name: feature_1_title
+        label: Nosto 1 – Otsikko
+        type: string
+      - name: feature_1_text
+        label: Nosto 1 – Teksti
+        type: text
+      - name: feature_2_title
+        label: Nosto 2 – Otsikko
+        type: string
+      - name: feature_2_text
+        label: Nosto 2 – Teksti
+        type: text
+      - name: feature_3_title
+        label: Nosto 3 – Otsikko
+        type: string
+      - name: feature_3_text
+        label: Nosto 3 – Teksti
+        type: text
+      - name: form_badge
+        label: Lomakkeen tunniste (esim. NOUTOTILAUS)
+        type: string
+      - name: form_title
+        label: Lomakkeen otsikko
+        type: string
+      - name: form_description
+        label: Lomakkeen ohjeteksti
+        type: text
+      - name: web3forms_key
+        label: Web3Forms Access Key
+        type: string
+      - name: mission_title
+        label: Missio & Arvot – Otsikko
+        type: string
+      - name: mission_text
+        label: Missio & Arvot – Teksti
+        type: text
+      - name: contact_title
+        label: Yhteystiedot – Otsikko
+        type: string
+      - name: contact_email
+        label: Sähköpostiosoite
+        type: string
+      - name: contact_phone
+        label: Puhelinnumero (valinnainen)
+        type: string
+      - name: contact_area
+        label: Toimialue
+        type: string
+      - name: privacy_text
+        label: Tietosuojaseloste (lyhyt)
+        type: text
+      - name: footer_text
+        label: Alatunniste
+        type: string
