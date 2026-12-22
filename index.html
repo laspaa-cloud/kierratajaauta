@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title id="doc-title">Kierrätä ja Auta noutopalvelu</title>
+  <meta name="description" content="Maksuton ja luotettava noutopalvelu käyttökelpoiselle tavaralle Keski-Suomen alueella.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='25' r='10' fill='none' stroke='%23F26B50' stroke-width='3'/%3E%3Ccircle cx='75' cy='68' r='10' fill='none' stroke='%2369CCA2' stroke-width='3'/%3E%3Ccircle cx='25' cy='68' r='10' fill='none' stroke='%231D5AA8' stroke-width='3'/%3E%3Cpath d='M 58 31 C 66 36, 73 45, 74 54' fill='none' stroke='%23F26B50' stroke-width='3'/%3E%3Cpath d='M 70 54 L 75 58 L 78 51' fill='none' stroke='%23F26B50' stroke-width='3'/%3E%3Cpath d='M 65 72 C 55 76, 45 76, 35 72' fill='none' stroke='%231D5AA8' stroke-width='3'/%3E%3Cpath d='M 35 72 L 31 71 L 34 76' fill='none' stroke='%231D5AA8' stroke-width='3'/%3E%3Cpath d='M 25 57 C 27 47, 33 37, 42 32' fill='none' stroke='%2369CCA2' stroke-width='3'/%3E%3Cpath d='M 41 32 L 45 29 L 41 26' fill='none' stroke='%2369CCA2' stroke-width='3'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg: #f4fbf7;
+      --surface: #ffffff;
+      --text: #1b2a24;
+      --muted: #4b5e56;
+      --primary: #1b7a4b;
+      --primary-hover: #14603a;
+      --accent-soft: #e6f5ed;
+      --warn-bg: #fff8e6;
+      --warn-border: #f0d799;
+      --border: #dce7e1;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: linear-gradient(180deg, #eef9f3 0%, #f8fbf9 45%, #ffffff 100%);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+    /* Header */
+    header {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 74px;
+      flex-wrap: wrap;
+      padding: 10px 0;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; }
+    .brand-title { font-size: 1.05rem; font-weight: 800; line-height: 1.2; }
+    .brand-sub { font-size: 0.78rem; color: var(--muted); }
+    nav { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
+    nav a {
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.93rem;
+      transition: color 0.15s;
+    }
+    nav a:hover { color: var(--primary); }
+    .nav-cta {
+      background: var(--primary);
+      color: #fff !important;
+      padding: 10px 18px;
+      border-radius: 999px;
+    }
+    .nav-cta:hover { background: var(--primary-hover); }
+
+    /* Hero + Form grid */
+    .hero { padding: 48px 0 64px; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 40px;
+      align-items: start;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent-soft);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+    .badge-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--primary); }
+    h1 {
+      font-size: clamp(2.1rem, 4vw, 3rem);
+      line-height: 1.12;
+      font-weight: 900;
+      margin-bottom: 16px;
+      letter-spacing: -0.02em;
+    }
+    .hero-sub { font-size: 1.12rem; font-weight: 600; color: var(--text); margin-bottom: 14px; }
+    .hero-text { color: var(--muted); margin-bottom: 24px; font-size: 0.98rem; }
+
+    .area-box {
+      display: flex;
+      gap: 14px;
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      margin-bottom: 20px;
+    }
+    .area-icon {
+      flex-shrink: 0;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #a66c00;
+      font-weight: 800;
+      border: 1px solid var(--warn-border);
+    }
+    .area-box strong { display: block; font-size: 0.94rem; margin-bottom: 2px; }
+    .area-box span { font-size: 0.88rem; color: #5c4b23; }
+
+    .features { display: grid; gap: 12px; }
+    .feature-card {
+      display: flex;
+      gap: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+    }
+    .feature-icon {
+      flex-shrink: 0;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+    }
+    .feature-card strong { display: block; font-size: 0.94rem; }
+    .feature-card span { font-size: 0.88rem; color: var(--muted); }
+
+    /* Form card */
+    .form-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: 0 14px 36px rgba(27, 42, 36, 0.06);
+    }
+    .form-badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--primary);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+    .form-card h2 { font-size: 1.5rem; margin-bottom: 6px; }
+    .form-desc { font-size: 0.88rem; color: var(--muted); margin-bottom: 20px; }
+    .field { margin-bottom: 14px; }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    label { display: block; font-size: 0.85rem; font-weight: 700; margin-bottom: 5px; }
+    .req { color: #c0392b; }
+    input, textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid #cbd7d1;
+      border-radius: 9px;
+      font-size: 0.94rem;
+      font-family: inherit;
+      background: #fcfefd;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(27, 122, 75, 0.14);
+      background: #fff;
+    }
+    textarea { min-height: 92px; resize: vertical; }
+    .field-hint { font-size: 0.76rem; color: var(--muted); margin-top: 4px; }
+    .btn-submit {
+      width: 100%;
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 13px 18px;
+      border-radius: 10px;
+      cursor: pointer;
+      margin-top: 6px;
+      transition: background 0.15s;
+    }
+    .btn-submit:hover { background: var(--primary-hover); }
+    .btn-submit:disabled { opacity: 0.65; cursor: not-allowed; }
+    .form-status {
+      margin-top: 12px;
+      padding: 11px 13px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: none;
+    }
+    .form-status.ok { display: block; background: #e6f5ed; color: #14603a; border: 1px solid #b5dfc7; }
+    .form-status.err { display: block; background: #fdecec; color: #9c2b23; border: 1px solid #f5c2bf; }
+    .form-privacy { font-size: 0.76rem; color: var(--muted); text-align: center; margin-top: 10px; }
+
+    /* Info sections */
+    section.info-section { padding: 52px 0; border-top: 1px solid var(--border); }
+    .info-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+    }
+    .info-card h2 { font-size: 1.35rem; margin-bottom: 10px; }
+    .info-card p { color: var(--muted); font-size: 0.95rem; margin-bottom: 10px; }
+    .info-card p:last-child { margin-bottom: 0; }
+    .contact-list { list-style: none; display: grid; gap: 8px; margin-top: 10px; font-size: 0.95rem; }
+    .contact-list a { color: var(--primary); font-weight: 600; text-decoration: none; }
+    .contact-list a:hover { text-decoration: underline; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      background: #fff;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid, .info-grid { grid-template-columns: 1fr; }
+      .field-row { grid-template-columns: 1fr; }
+      .hero { padding: 28px 0 44px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav-wrap">
+      <a href="#noutotilaus" class="brand">
+        <svg width="42" height="42" viewBox="0 0 100 100" aria-hidden="true">
+          <circle cx="50" cy="25" r="10" fill="none" stroke="#F26B50" stroke-width="4"/>
+          <circle cx="75" cy="68" r="10" fill="none" stroke="#69CCA2" stroke-width="4"/>
+          <circle cx="25" cy="68" r="10" fill="none" stroke="#1D5AA8" stroke-width="4"/>
+          <path d="M 58 31 C 66 36, 73 45, 74 54" fill="none" stroke="#F26B50" stroke-width="4" stroke-linecap="round"/>
+          <path d="M 70 54 L 75 58 L 78 51" fill="none" stroke="#F26B50" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M 65 72 C 55 76, 45 76, 35 72" fill="none" stroke="#1D5AA8" stroke-width="4" stroke-linecap="round"/>
+          <path d="M 35 72 L 31 71 L 34 76" fill="none" stroke="#1D5AA8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M 25 57 C 27 47, 33 37, 42 32" fill="none" stroke="#69CCA2" stroke-width="4" stroke-linecap="round"/>
+          <path d="M 41 32 L 45 29 L 41 26" fill="none" stroke="#69CCA2" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div>
+          <div class="brand-title" data-cms="site_title">Kierrätä ja Auta noutopalvelu</div>
+          <div class="brand-sub" data-cms="site_subtitle">Vastuullinen kierrätyspalvelu • Keski-Suomi</div>
+        </div>
+      </a>
+      <nav aria-label="Päävalikko">
+        <a href="#noutotilaus">Noutotilaus</a>
+        <a href="#toiminta">Toiminta</a>
+        <a href="#arvot">Arvot &amp; Missio</a>
+        <a href="#yhteystiedot" class="nav-cta">Yhteystiedot</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="noutotilaus">
+      <div class="container hero-grid">
+        <div id="toiminta">
+          <div class="badge"><span class="badge-dot"></span><span data-cms="hero_badge">Kiertotaloutta ja uudelleenkäyttöä Keski-Suomessa</span></div>
+          <h1 data-cms="hero_heading">Kierrätä ja Auta noutopalvelu</h1>
+          <p class="hero-sub" data-cms="hero_subheading">Tarjoamme maksuttoman ja luotettavan noutopalvelun käyttökelpoiselle tavaralle Keski-Suomen alueella.</p>
+          <p class="hero-text" data-cms="hero_text">Hyödynnä maksuton noutopalvelumme tarpeettomille mutta käyttökelpoisille tavaroille. Noudamme mahdollisuuksien mukaan pienikokoista kodin irtaimistoa ja sähkölaitteita. Suurempien tavaraerien noudosta sovimme aina tapauskohtaisesti. Palvelemme kotitalouksien lisäksi myös yrityksiä kierrätyseriin liittyvissä tarpeissa.</p>
+
+          <div class="area-box">
+            <div class="area-icon">!</div>
+            <div>
+              <strong data-cms="service_area_title">Toimialue: Palvelu on käytettävissä Keski-Suomen alueella.</strong>
+              <span data-cms="service_area_text">Täytä nouto-osoite ja lyhyt kuvaus noudettavista tavaroista viereisellä lomakkeella, niin sovimme noutoajan.</span>
+            </div>
+          </div>
+
+          <div class="features">
+            <div class="feature-card">
+              <div class="feature-icon">✓</div>
+              <div>
+                <strong data-cms="feature_1_title">Maksuton nouto kotitalouksille ja yrityksille</strong>
+                <span data-cms="feature_1_text">Noudamme käyttökelpoisen pienirtaimiston ja sähkölaitteet sovitusti suoraan kohteesta.</span>
+              </div>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon">↻</div>
+              <div>
+                <strong data-cms="feature_2_title">Vastuullinen jatkokäyttö ja kunnostus</strong>
+                <span data-cms="feature_2_text">Tarkastamme ja kunnostamme tuotteet, jotta mahdollisimman moni tavara jatkaa käytössä.</span>
+              </div>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon">★</div>
+              <div>
+                <strong data-cms="feature_3_title">Läpinäkyvä ja kestävä toimintamalli</strong>
+                <span data-cms="feature_3_text">Maksuton noutopalvelu rahoitetaan myyntiin kunnostettujen tuotteiden avulla.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-card">
+          <div class="form-badge" data-cms="form_badge">NOUTOTILAUS</div>
+          <h2 data-cms="form_title">Jätä noutopyyntö</h2>
+          <p class="form-desc" data-cms="form_description">Täytä alla olevat tiedot, niin olemme sinuun yhteydessä noutoajan sopimiseksi. Tähdellä (*) merkityt kentät ovat pakollisia.</p>
+
+          <form id="pickup-form" action="https://api.web3forms.com/submit" method="POST">
+            <input type="hidden" name="access_key" id="web3forms_key_input" value="d7724c65-01fa-4507-9df2-46cde1a62840">
+            <input type="hidden" name="subject" value="Uusi noutopyyntö – Kierrätä ja Auta">
+            <input type="checkbox" name="botcheck" style="display:none">
+
+            <div class="field">
+              <label for="nimi">Nimi <span class="req">*</span></label>
+              <input id="nimi" name="nimi" type="text" placeholder="Etunimi ja sukunimi" required>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="osoite">Nouto-osoite <span class="req">*</span></label>
+                <input id="osoite" name="osoite" type="text" placeholder="Esim. Esimerkkikatu 10 A 5" required>
+              </div>
+              <div class="field">
+                <label for="postinumero">Postinumero ja toimipaikka <span class="req">*</span></label>
+                <input id="postinumero" name="postinumero" type="text" placeholder="Esim. 40100 Jyväskylä" required>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="kuvaus">Kuvaus noudettavasta tavarasta</label>
+              <textarea id="kuvaus" name="kuvaus" placeholder="Kuvaile lyhyesti, millaisesta tavarasta ja määrästä on kyse..."></textarea>
+            </div>
+
+            <div class="field">
+              <label for="puhelin">Puhelinnumero <span class="req">*</span></label>
+              <input id="puhelin" name="puhelin" type="tel" placeholder="040 123 4567" required>
+              <div class="field-hint">Ensisijainen yhteydenottotapa noutoajan sopimiseksi (WhatsApp / tekstiviesti).</div>
+            </div>
+
+            <div class="field">
+              <label for="email">Sähköpostiosoite</label>
+              <input id="email" name="email" type="email" placeholder="nimi@esimerkki.fi">
+              <div class="field-hint">Valinnainen yhteystieto vahvistusta tai lisätietoja varten.</div>
+            </div>
+
+            <button type="submit" class="btn-submit" id="submit-btn">Lähetä noutopyyntö</button>
+            <div id="form-status" class="form-status" role="status"></div>
+            <p class="form-privacy" data-cms="privacy_text">Käsittelemme lomakkeella annettuja yhteystietoja ainoastaan noutopyynnön hoitamiseen emmekä luovuta niitä kolmansille osapuolille.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="info-section" id="arvot">
+      <div class="container info-grid">
+        <div class="info-card">
+          <h2 data-cms="mission_title">Missio &amp; Arvot</h2>
+          <p data-cms="mission_text">Tavoitteenamme on vähentää turhaa kulutusta ja pidentää käyttökelpoisten tavaroiden elinkaarta. Uskomme, että paras ekoteko on käyttää jo olemassa olevat tuotteet loppuun asti ennen uuden hankkimista.</p>
+        </div>
+        <div class="info-card" id="yhteystiedot">
+          <h2 data-cms="contact_title">Yhteystiedot</h2>
+          <ul class="contact-list">
+            <li><strong>Sähköposti:</strong> <a id="contact-email-link" href="mailto:kierratajaauta@gmail.com">kierratajaauta@gmail.com</a></li>
+            <li id="contact-phone-wrap" style="display:none"><strong>Puhelin:</strong> <a id="contact-phone-link" href=""></a></li>
+            <li><strong>Toimialue:</strong> <span data-cms="contact_area">Keski-Suomi</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container" data-cms="footer_text">© 2026 Kierrätä ja Auta — www.kierratajaauta.fi</div>
+  </footer>
+
+  <script>
+    // Ladataan muokattavat tekstit sisalto.json-tiedostosta (Pages CMS)
+    fetch('sisalto.json', { cache: 'no-store' })
+      .then(res => res.ok ? res.json() : null)
+      .then(data => {
+        if (!data) return;
+        document.querySelectorAll('[data-cms]').forEach(el => {
+          const key = el.getAttribute('data-cms');
+          if (data[key] !== undefined && data[key] !== '') {
+            el.textContent = data[key];
+          }
+        });
+        if (data.site_title) document.title = data.site_title;
+        if (data.web3forms_key) {
+          document.getElementById('web3forms_key_input').value = data.web3forms_key;
+        }
+        if (data.contact_email) {
+          const mailEl = document.getElementById('contact-email-link');
+          mailEl.href = 'mailto:' + data.contact_email;
+          mailEl.textContent = data.contact_email;
+        }
+        if (data.contact_phone && data.contact_phone.trim() !== '') {
+          const wrap = document.getElementById('contact-phone-wrap');
+          const link = document.getElementById('contact-phone-link');
+          wrap.style.display = 'list-item';
+          link.href = 'tel:' + data.contact_phone.replace(/\s+/g, '');
+          link.textContent = data.contact_phone;
+        }
+      })
+      .catch(() => {});
+
+    // Web3Forms-lomakkeen lähetys
+    const form = document.getElementById('pickup-form');
+    const statusBox = document.getElementById('form-status');
+    const submitBtn = document.getElementById('submit-btn');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Lähetetään...';
+      statusBox.className = 'form-status';
+
+      try {
+        const formData = new FormData(form);
+        const res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          body: formData
+        });
+        const json = await res.json();
+        if (json.success) {
+          statusBox.textContent = 'Kiitos! Noutopyyntösi on lähetetty. Olemme sinuun yhteydessä pian.';
+          statusBox.classList.add('ok');
+          form.reset();
+        } else {
+          throw new Error(json.message || 'Lähetys epäonnistui.');
+        }
+      } catch (err) {
+        statusBox.textContent = 'Lähetyksessä tapahtui virhe. Tarkista yhteys ja yritä uudelleen.';
+        statusBox.classList.add('err');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Lähetä noutopyyntö';
+      }
+    });
+  </script>
+</body>
+</html>
