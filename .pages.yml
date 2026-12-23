@@ -77,7 +77,7 @@ content:
       - name: contact_phone
         label: Puhelinnumero (valinnainen)
         type: string
-        - name: contact_facebook
+      - name: contact_facebook
         label: Facebook-sivun linkki
         type: string
       - name: contact_area
