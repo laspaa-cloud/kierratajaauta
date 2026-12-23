@@ -417,12 +417,25 @@
           mailEl.href = 'mailto:' + data.contact_email;
           mailEl.textContent = data.contact_email;
         }
-        if (data.contact_phone && data.contact_phone.trim() !== '') {
+      if (data.contact_phone && data.contact_phone.trim() !== '') {
           const wrap = document.getElementById('contact-phone-wrap');
           const link = document.getElementById('contact-phone-link');
+          const waLink = document.getElementById('contact-whatsapp-link');
+          const clean = data.contact_phone.replace(/[^\d+]/g, '');
+          const waNumber = clean.startsWith('0')
+            ? '358' + clean.slice(1)
+            : clean.replace(/^\+/, '');
+
           wrap.style.display = 'list-item';
-          link.href = 'tel:' + data.contact_phone.replace(/\s+/g, '');
+          link.href = 'tel:' + clean;
           link.textContent = data.contact_phone;
+          waLink.href = 'https://wa.me/' + waNumber;
+        }
+        if (data.contact_facebook && data.contact_facebook.trim() !== '') {
+          const fbWrap = document.getElementById('contact-fb-wrap');
+          const fbLink = document.getElementById('contact-fb-link');
+          fbWrap.style.display = 'list-item';
+          fbLink.href = data.contact_facebook.trim();
         }
       })
       .catch(() => {});
